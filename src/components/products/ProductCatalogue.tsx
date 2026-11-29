@@ -11,7 +11,16 @@ import {
 import ProductCard from "./ProductCard";
 import ProductFilters from "./ProductFilters";
 
+type SortOption =
+    | "featured"
+    | "name-asc"
+    | "kv-low-high"
+    | "kv-high-low";
+
 export default function ProductCatalogue() {
+
+    const [sortOption, setSortOption] =
+        useState<SortOption>("featured");
 
     // 1. Maintain selected filter values
     const [selectedCategories, setSelectedCategories] =
@@ -100,6 +109,27 @@ export default function ProductCatalogue() {
         );
     });
 
+    const sortedProducts = [...filteredProducts].sort(
+        (a, b) => {
+
+            switch (sortOption) {
+
+                case "name-asc":
+                    return a.name.localeCompare(b.name);
+
+                case "kv-low-high":
+                    return a.kvRating - b.kvRating;
+
+                case "kv-high-low":
+                    return b.kvRating - a.kvRating;
+
+                case "featured":
+                default:
+                    return 0;
+            }
+        }
+    );
+
 
     return (
         <section className="bg-white px-4 py-10 sm:px-6 sm:py-14 lg:py-16">
@@ -151,13 +181,33 @@ export default function ProductCatalogue() {
 
                             {/* Sorting will be implemented later */}
                             <div className="flex items-center gap-3">
-                                <span className="text-sm text-gray-600">
-                                    Sort by:
-                                </span>
+                                <label
+                                    htmlFor="product-sort"
+                                    className="text-sm text-gray-600"
+                                >
+                                    Sort by :
+                                </label>
 
-                                <span className="rounded-md border border-gray-300 px-4 py-2 text-sm">
-                                    Featured
-                                </span>
+                                <select
+                                    id="product-sort"
+                                    value={sortOption}
+                                    onChange={(event) =>
+                                        setSortOption(event.target.value as SortOption)
+                                    }
+                                    className="rounded-md border border-gray-300 bg-white px-4 py-2 text-sm text-charcoal outline-none focus:border-primary"
+                                >
+                                    <option value="featured">Featured</option>
+
+                                    <option value="name-asc">Name: A–Z</option>
+
+                                    <option value="kv-low-high">
+                                        KV Rating: Low to High
+                                    </option>
+
+                                    <option value="kv-high-low">
+                                        KV Rating: High to Low
+                                    </option>
+                                </select>
                             </div>
 
                         </div>
@@ -167,7 +217,7 @@ export default function ProductCatalogue() {
                         {filteredProducts.length > 0 ? (
                             <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 xl:grid-cols-3">
 
-                                {filteredProducts.map((product) => (
+                                {sortedProducts.map((product) => (
                                     <ProductCard
                                         key={product.id}
                                         product={product}
