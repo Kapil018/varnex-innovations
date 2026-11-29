@@ -17,7 +17,7 @@ export default function AboutHero() {
             />
 
             {/* Dark Overlay */}
-            <div className="absolute inset-0 bg-black/35" />
+            <div className="absolute inset-0 bg-black/15" />
 
             {/* Content */}
             <div className="relative z-10 mx-auto w-full max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
