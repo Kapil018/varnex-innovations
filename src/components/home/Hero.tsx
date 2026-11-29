@@ -58,6 +58,7 @@ export default function Hero() {
                             alt="VarnexInnovations high-performance brushless motor"
                             fill
                             priority
+                            loading="eager"
                             className="object-cover"
                             sizes="(max-width: 1023px) 100vw, 50vw"
                         />

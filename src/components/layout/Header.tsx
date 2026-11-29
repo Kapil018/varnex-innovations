@@ -1,7 +1,26 @@
 
+"use client";
+
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 export default function Header() {
+    const pathname = usePathname();
+
+    // Check whether a navigation item matches the current route.
+    const isActive = (href: string) => {
+        if (href === "/") {
+            return pathname === "/";
+        }
+
+        return pathname.startsWith(href);
+    };
+
+    const homeActive = isActive("/");
+    const productsActive = isActive("/products");
+    const aboutActive = isActive("/about");
+    const contactActive = isActive("/contact");
+
     return (
         <header className="w-full bg-[#111416] text-white">
 
@@ -76,9 +95,14 @@ export default function Header() {
                     {/* Desktop Navigation */}
                     <nav className="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-9">
 
+                        {/* Home */}
                         <Link
                             href="/"
-                            className="border-b-2 border-primary py-2 text-primary"
+                            aria-current={homeActive ? "page" : undefined}
+                            className={`border-b-2 py-2 transition-colors ${homeActive
+                                    ? "border-primary text-primary"
+                                    : "border-transparent hover:text-primary"
+                                }`}
                         >
                             Home
                         </Link>
@@ -88,7 +112,11 @@ export default function Header() {
 
                             <Link
                                 href="/products"
-                                className="flex items-center gap-1 py-2 transition-colors hover:text-primary"
+                                aria-current={productsActive ? "page" : undefined}
+                                className={`flex items-center gap-1 border-b-2 py-2 transition-colors ${productsActive
+                                        ? "border-primary text-primary"
+                                        : "border-transparent hover:text-primary"
+                                    }`}
                             >
                                 Products
                                 <span className="text-xs">⌄</span>
@@ -120,16 +148,26 @@ export default function Header() {
                             </div>
                         </div>
 
+                        {/* About Us */}
                         <Link
                             href="/about"
-                            className="py-2 transition-colors hover:text-primary"
+                            aria-current={aboutActive ? "page" : undefined}
+                            className={`border-b-2 py-2 transition-colors ${aboutActive
+                                    ? "border-primary text-primary"
+                                    : "border-transparent hover:text-primary"
+                                }`}
                         >
                             About Us
                         </Link>
 
+                        {/* Contact Us */}
                         <Link
                             href="/contact"
-                            className="py-2 transition-colors hover:text-primary"
+                            aria-current={contactActive ? "page" : undefined}
+                            className={`border-b-2 py-2 transition-colors ${contactActive
+                                    ? "border-primary text-primary"
+                                    : "border-transparent hover:text-primary"
+                                }`}
                         >
                             Contact Us
                         </Link>
@@ -157,16 +195,23 @@ export default function Header() {
 
                         <nav className="absolute right-0 top-full z-50 mt-3 w-[min(90vw,320px)] rounded-md border border-white/10 bg-[#202426] p-4 shadow-xl">
 
+                            {/* Mobile Home */}
                             <Link
                                 href="/"
-                                className="block border-b border-white/10 py-3 text-sm font-medium text-primary"
+                                aria-current={homeActive ? "page" : undefined}
+                                className={`block border-b border-white/10 py-3 text-sm font-medium transition-colors ${homeActive ? "text-primary" : "text-white hover:text-primary"
+                                    }`}
                             >
                                 Home
                             </Link>
 
                             {/* Mobile Products Submenu */}
                             <details className="border-b border-white/10">
-                                <summary className="flex cursor-pointer list-none items-center justify-between py-3 text-sm font-medium hover:text-primary [&::-webkit-details-marker]:hidden">
+
+                                <summary
+                                    className={`flex cursor-pointer list-none items-center justify-between py-3 text-sm font-medium transition-colors hover:text-primary [&::-webkit-details-marker]:hidden ${productsActive ? "text-primary" : "text-white"
+                                        }`}
+                                >
                                     Products
                                     <span className="text-xs">⌄</span>
                                 </summary>
@@ -193,18 +238,25 @@ export default function Header() {
                                         Interceptor Motors
                                     </Link>
                                 </div>
+
                             </details>
 
+                            {/* Mobile About Us */}
                             <Link
                                 href="/about"
-                                className="block border-b border-white/10 py-3 text-sm font-medium hover:text-primary"
+                                aria-current={aboutActive ? "page" : undefined}
+                                className={`block border-b border-white/10 py-3 text-sm font-medium transition-colors ${aboutActive ? "text-primary" : "text-white hover:text-primary"
+                                    }`}
                             >
                                 About Us
                             </Link>
 
+                            {/* Mobile Contact Us */}
                             <Link
                                 href="/contact"
-                                className="block border-b border-white/10 py-3 text-sm font-medium hover:text-primary"
+                                aria-current={contactActive ? "page" : undefined}
+                                className={`block border-b border-white/10 py-3 text-sm font-medium transition-colors ${contactActive ? "text-primary" : "text-white hover:text-primary"
+                                    }`}
                             >
                                 Contact Us
                             </Link>
