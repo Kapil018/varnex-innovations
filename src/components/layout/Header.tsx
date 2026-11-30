@@ -3,9 +3,20 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { useRef } from "react";
 
 export default function Header() {
     const pathname = usePathname();
+
+    // Reference to the mobile navigation menu.
+    const mobileMenuRef = useRef<HTMLDetailsElement>(null);
+
+    // Close the mobile menu after selecting a navigation link.
+    const closeMobileMenu = () => {
+        if (mobileMenuRef.current) {
+            mobileMenuRef.current.open = false;
+        }
+    };
 
     // Check whether a navigation item matches the current route.
     const isActive = (href: string) => {
@@ -28,7 +39,6 @@ export default function Header() {
             <div className="border-b border-white/10">
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-2 sm:px-6">
 
-                    {/* Contact Details */}
                     <div className="flex items-center gap-4 text-[10px] text-gray-300 sm:gap-6 sm:text-xs">
                         <a
                             href="mailto:info@varnexinnovations.com"
@@ -45,7 +55,6 @@ export default function Header() {
                         </a>
                     </div>
 
-                    {/* Utility Links */}
                     <div className="hidden items-center gap-3 text-xs text-gray-400 md:flex">
                         <span>Quality</span>
                         <span>|</span>
@@ -62,8 +71,11 @@ export default function Header() {
                 <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 sm:py-4">
 
                     {/* Company Logo */}
-                    <Link href="/" className="flex shrink-0 items-center gap-2">
-
+                    <Link
+                        href="/"
+                        onClick={closeMobileMenu}
+                        className="flex shrink-0 items-center gap-2"
+                    >
                         <svg
                             width="34"
                             height="34"
@@ -89,13 +101,11 @@ export default function Header() {
                         <span className="text-base font-bold tracking-tight sm:text-xl">
                             Varnex<span className="text-primary">Innovations</span>
                         </span>
-
                     </Link>
 
                     {/* Desktop Navigation */}
                     <nav className="hidden items-center gap-6 text-sm font-medium lg:flex xl:gap-9">
 
-                        {/* Home */}
                         <Link
                             href="/"
                             aria-current={homeActive ? "page" : undefined}
@@ -109,7 +119,6 @@ export default function Header() {
 
                         {/* Products Dropdown */}
                         <div className="group relative">
-
                             <Link
                                 href="/products"
                                 aria-current={productsActive ? "page" : undefined}
@@ -144,11 +153,9 @@ export default function Header() {
                                 >
                                     Interceptor Motors
                                 </Link>
-
                             </div>
                         </div>
 
-                        {/* About Us */}
                         <Link
                             href="/about"
                             aria-current={aboutActive ? "page" : undefined}
@@ -160,7 +167,6 @@ export default function Header() {
                             About Us
                         </Link>
 
-                        {/* Contact Us */}
                         <Link
                             href="/contact"
                             aria-current={contactActive ? "page" : undefined}
@@ -183,10 +189,12 @@ export default function Header() {
                     </Link>
 
                     {/* Mobile Menu */}
-                    <details className="group relative lg:hidden">
-
+                    <details
+                        ref={mobileMenuRef}
+                        className="group relative lg:hidden"
+                    >
                         <summary
-                            aria-label="Open navigation menu"
+                            aria-label="Toggle navigation menu"
                             className="flex h-10 w-10 cursor-pointer list-none items-center justify-center rounded-sm border border-white/20 text-2xl text-white transition-colors hover:border-primary hover:text-primary [&::-webkit-details-marker]:hidden"
                         >
                             <span className="group-open:hidden">☰</span>
@@ -198,6 +206,7 @@ export default function Header() {
                             {/* Mobile Home */}
                             <Link
                                 href="/"
+                                onClick={closeMobileMenu}
                                 aria-current={homeActive ? "page" : undefined}
                                 className={`block border-b border-white/10 py-3 text-sm font-medium transition-colors ${homeActive ? "text-primary" : "text-white hover:text-primary"
                                     }`}
@@ -207,7 +216,6 @@ export default function Header() {
 
                             {/* Mobile Products Submenu */}
                             <details className="border-b border-white/10">
-
                                 <summary
                                     className={`flex cursor-pointer list-none items-center justify-between py-3 text-sm font-medium transition-colors hover:text-primary [&::-webkit-details-marker]:hidden ${productsActive ? "text-primary" : "text-white"
                                         }`}
@@ -219,6 +227,7 @@ export default function Header() {
                                 <div className="pb-2 pl-4">
                                     <Link
                                         href="/products"
+                                        onClick={closeMobileMenu}
                                         className="block py-2 text-sm text-gray-400 hover:text-primary"
                                     >
                                         FPV Motors
@@ -226,6 +235,7 @@ export default function Header() {
 
                                     <Link
                                         href="/products"
+                                        onClick={closeMobileMenu}
                                         className="block py-2 text-sm text-gray-400 hover:text-primary"
                                     >
                                         Fixed-Wing Motors
@@ -233,17 +243,18 @@ export default function Header() {
 
                                     <Link
                                         href="/products"
+                                        onClick={closeMobileMenu}
                                         className="block py-2 text-sm text-gray-400 hover:text-primary"
                                     >
                                         Interceptor Motors
                                     </Link>
                                 </div>
-
                             </details>
 
                             {/* Mobile About Us */}
                             <Link
                                 href="/about"
+                                onClick={closeMobileMenu}
                                 aria-current={aboutActive ? "page" : undefined}
                                 className={`block border-b border-white/10 py-3 text-sm font-medium transition-colors ${aboutActive ? "text-primary" : "text-white hover:text-primary"
                                     }`}
@@ -254,6 +265,7 @@ export default function Header() {
                             {/* Mobile Contact Us */}
                             <Link
                                 href="/contact"
+                                onClick={closeMobileMenu}
                                 aria-current={contactActive ? "page" : undefined}
                                 className={`block border-b border-white/10 py-3 text-sm font-medium transition-colors ${contactActive ? "text-primary" : "text-white hover:text-primary"
                                     }`}
@@ -261,8 +273,10 @@ export default function Header() {
                                 Contact Us
                             </Link>
 
+                            {/* Mobile Request a Quote */}
                             <Link
                                 href="/contact"
+                                onClick={closeMobileMenu}
                                 className="mt-4 block rounded-sm bg-primary px-4 py-3 text-center text-sm font-bold text-white transition-colors hover:bg-orange-600"
                             >
                                 Request a Quote →
